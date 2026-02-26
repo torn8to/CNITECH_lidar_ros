@@ -41,8 +41,8 @@ class StaticTransformTree(Node):
         imu_to_horizontal_lidar = vertical_lidar_to_horizontal_lidar @ imu_to_vertical_lidar
 
         self.imu_transform_msg = self.create_transform_msg(imu_to_lidar, 'gps', 'imu_link')
-        self.vertical_lidar_transform_msg = self.create_transform_msg(imu_to_vertical_lidar, 'imu_link', 'vertical_PandarXT32')
-        self.horizontal_lidar_transform_msg = self.create_transform_msg(imu_to_horizontal_lidar, 'imu_link', 'horizontal_PandarXT32')
+        self.vertical_lidar_transform_msg = self.create_transform_msg(imu_to_vertical_lidar, 'imu_link', 'horizontal_PandarXT32')
+        self.horizontal_lidar_transform_msg = self.create_transform_msg(imu_to_horizontal_lidar, 'horizontal_PandarXT32', 'vertical_PandarXT32')
 
         self.imu_transform.sendTransform(self.imu_transform_msg)
         self.vertical_lidar_transform.sendTransform(self.vertical_lidar_transform_msg)
